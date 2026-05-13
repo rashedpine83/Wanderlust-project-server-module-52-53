@@ -23,6 +23,7 @@ async function run() {
     await client.connect();
     const db = client.db("wanderlust");
     const destinationsCollection = db.collection("destinations");
+    const bookingsCollection = db.collection("bookings");
 
     app.get("/destinations", async (req, res) => {
       const destinations = await destinationsCollection.find().toArray();
@@ -58,6 +59,28 @@ async function run() {
       const { id } = req.params;
       const result = await destinationsCollection.deleteOne({
         _id: new ObjectId(id),
+      });
+      res.json(result);
+    });
+
+    app.get("/bookings/:userId", async (req, res) => {
+      const { userId } = req.params;
+      const result = await bookingsCollection
+        .find({ userId: userId })
+        .toArray();
+      res.json(result);
+    });
+
+    app.post("/bookings", async (req, res) => {
+      const booking = req.body;
+      const result = await bookingsCollection.insertOne(booking);
+      res.json(result);
+    });
+
+    app.delete("/bookings/:bookingId", async (req, res) => {
+      const { bookingId } = req.params;
+      const result = await bookingsCollection.deleteOne({
+        _id: new ObjectId(bookingId),
       });
       res.json(result);
     });
