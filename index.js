@@ -49,6 +49,11 @@ async function run() {
     const destinationsCollection = db.collection("destinations");
     const bookingsCollection = db.collection("bookings");
 
+    app.get("/featured", async (req, res) => {
+      const result = await destinationsCollection.find().limit(4).toArray();
+      res.json(result);
+    });
+
     app.get("/destinations", async (req, res) => {
       const destinations = await destinationsCollection.find().toArray();
       res.json(destinations);
